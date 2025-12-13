@@ -1,0 +1,9 @@
+.pio
+.vscode
+cov
+*cov.info
+build/
+docs/
+examples/
+*.bak
+WiFiaccess.h

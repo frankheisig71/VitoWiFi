@@ -1,0 +1,16 @@
+curl -X POST http://192.168.178.52:8080/write   -H "Content-Type: application/json"   -d '{"points":[ \
+        {"address":"3000","length":1,"converter":"noconv","value":"48":"datatype":"uint8"},
+        {"address":"3001","length":1,"converter":"noconv","value":"51":"datatype":"uint8"}
+        {"address":"3002","length":1,"converter":"noconv","value":"80":"datatype":"uint8"},
+        {"address":"3003","length":1,"converter":"noconv","value":"152":"datatype":"uint8"}
+        {"address":"3004","length":1,"converter":"noconv","value":"255":"datatype":"uint8"},
+        {"address":"3005","length":1,"converter":"noconv","value":"255":"datatype":"uint8"}
+        {"address":"3006","length":1,"converter":"noconv","value":"255":"datatype":"uint8"},
+        {"address":"3007","length":1,"converter":"noconv","value":"255":"datatype":"uint8"}
+      ]}'
+
+curl "http://192.168.178.52:8080/write?address=3000&length=1&converter=noconv&value=48&datatype=uint8"
+curl "http://192.168.178.52:8080/write?address=3001&length=1&converter=noconv&value=51&datatype=uint8"
+curl "http://192.168.178.52:8080/write?address=3002&length=1&converter=noconv&value=80&datatype=uint8"
+curl "http://192.168.178.52:8080/write?address=3003&length=1&converter=noconv&value=152&datatype=uint8"
+
