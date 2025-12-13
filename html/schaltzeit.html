@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schaltzeiten</title>
+  <link rel="stylesheet" href="schaltzeit.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Schaltzeiten</h1>
+
+    <div class="schedule-grid">
+      <!-- Beispiel für alle 7 Wochentage -->
+      <div class="day-tile">
+        <h2>Montag</h2>
+        <div class="time-pairs">
+          <div class="timepair"><input type="time" id="mon_on1"> – <input type="time" id="mon_off1"></div>
+          <div class="timepair"><input type="time" id="mon_on2"> – <input type="time" id="mon_off2"></div>
+          <div class="timepair"><input type="time" id="mon_on3"> – <input type="time" id="mon_off3"></div>
+          <div class="timepair"><input type="time" id="mon_on4"> – <input type="time" id="mon_off4"></div>
+        </div>
+        <button class="save-btn" id="mon_save" disabled>Speichern</button>
+      </div>
+
+      <div class="day-tile">
+        <h2>Dienstag</h2>
+        <div class="time-pairs">
+          <div class="timepair"><input type="time" id="die_on1"> – <input type="time" id="die_off1"></div>
+          <div class="timepair"><input type="time" id="die_on2"> – <input type="time" id="die_off2"></div>
+          <div class="timepair"><input type="time" id="die_on3"> – <input type="time" id="die_off3"></div>
+          <div class="timepair"><input type="time" id="die_on4"> – <input type="time" id="die_off4"></div>
+        </div>
+        <button class="save-btn" id="die_save" disabled>Speichern</button>
+      </div>
+
+      <div class="day-tile">
+        <h2>Mittwoch</h2>
+        <div class="time-pairs">
+          <div class="timepair"><input type="time" id="mit_on1"> – <input type="time" id="mit_off1"></div>
+          <div class="timepair"><input type="time" id="mit_on2"> – <input type="time" id="mit_off2"></div>
+          <div class="timepair"><input type="time" id="mit_on3"> – <input type="time" id="mit_off3"></div>
+          <div class="timepair"><input type="time" id="mit_on4"> – <input type="time" id="mit_off4"></div>
+        </div>
+        <button class="save-btn" id="mit_save" disabled>Speichern</button>
+      </div>
+
+      <div class="day-tile">
+        <h2>Donnerstag</h2>
+        <div class="time-pairs">
+          <div class="timepair"><input type="time" id="don_on1"> – <input type="time" id="don_off1"></div>
+          <div class="timepair"><input type="time" id="don_on2"> – <input type="time" id="don_off2"></div>
+          <div class="timepair"><input type="time" id="don_on3"> – <input type="time" id="don_off3"></div>
+          <div class="timepair"><input type="time" id="don_on4"> – <input type="time" id="don_off4"></div>
+        </div>
+        <button class="save-btn" id="don_save" disabled>Speichern</button>
+      </div>
+
+      <div class="day-tile">
+        <h2>Freitag</h2>
+        <div class="time-pairs">
+          <div class="timepair"><input type="time" id="fre_on1"> – <input type="time" id="fre_off1"></div>
+          <div class="timepair"><input type="time" id="fre_on2"> – <input type="time" id="fre_off2"></div>
+          <div class="timepair"><input type="time" id="fre_on3">– <input type="time" id="fre_off3"></div>
+          <div class="timepair"><input type="time" id="fre_on4"> – <input type="time" id="fre_off4"></div>
+        </div>
+        <button class="save-btn" id="fre_save" disabled>Speichern</button>
+      </div>
+
+      <div class="day-tile">
+        <h2>Samstag</h2>
+        <div class="time-pairs">
+          <div class="timepair"><input type="time" id="sam_on1"> – <input type="time" id="sam_off1"></div>
+          <div class="timepair"><input type="time" id="sam_on2"> – <input type="time" id="sam_off2"></div>
+          <div class="timepair"><input type="time" id="sam_on3"> – <input type="time" id="sam_off3"></div>
+          <div class="timepair"><input type="time" id="sam_on4"> – <input type="time" id="sam_off4"></div>
+        </div>
+        <button class="save-btn" id="sam_save" disabled>Speichern</button>
+      </div>
+
+      <div class="day-tile">
+        <h2>Sonntag</h2>
+        <div class="time-pairs">
+          <div class="timepair"><input type="time" id="son_on1"> – <input type="time" id="son_off1"></div>
+          <div class="timepair"><input type="time" id="son_on2"> – <input type="time" id="son_off2"></div>
+          <div class="timepair"><input type="time" id="son_on3"> – <input type="time" id="son_off3"></div>
+          <div class="timepair"><input type="time" id="son_on4"> – <input type="time" id="son_off4"></div>
+        </div>
+        <button class="save-btn" id="son_save" disabled>Speichern</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="schaltzeit.js"></script>
+</body>
+</html>

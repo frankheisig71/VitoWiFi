@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitotronic Dashboard</title>
+  <link rel="stylesheet" href="heizung.css">
+</head>
+<body>
+  <h1>Vitotronic Dashboard</h1>
+  <div class="grid">
+    <div class="tile" id="errStatusTile">
+      <div>Status</div>
+      <div id="errorStatus" class="value" style="background:#555; border-radius:0.5rem; padding:0.3rem;">–</div>
+    </div>
+    <div class="tile" id="pumpStatusTile">
+      <div>Betrieb</div>
+      <div id="pumpStatus" class="value" style="background:#555; border-radius:0.5rem; padding:0.3rem;">–</div>
+    </div>
+    <div class="tile">
+      <div>Partymodus</div>
+      <button id="partyBtn" class="btn-off">Aus</button>
+    </div>
+    <div class="tile">
+      <div>Raumtemperatur</div>
+      <div class="controls">
+        <input type="number" id="roomTempInput" step="1" min="15" max="35">
+        <button id="setRoomTemp" class="small-margin">OK</button>
+      </div>
+    </div>
+    <div class="tile clickable" onclick="location.href='schaltzeit.html'">
+      <div class="label">Schaltzeiten</div>
+      <button id="partyBtn" class="btn-off">🕒</button>
+    </div>
+    <div class="tile">
+      <div>Vorlauftemperatur</div>
+      <div id="flowTemp" class="value">–</div>
+    </div>
+    <div class="tile">
+      <div>Warmwasser</div>
+      <div id="hotWaterTemp" class="value">–</div>
+    </div>
+    <div class="tile">
+      <div>Kesseltemperatur</div>
+      <div id="boilerTemp" class="value">-</div>
+    </div>
+    <div class="tile">
+      <div>Brennerstatus</div>
+      <div id="burner" class="value">–</div>
+    </div>
+  </div> 
+  <script type="module" src="heizung.js"></script>
+</body>
+</html>

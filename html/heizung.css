@@ -1,0 +1,83 @@
+body {
+  font-family: sans-serif;
+  background: #101820;
+  color: #eee;
+  text-align: center;
+  margin: 0;
+  padding: 2rem;
+}
+h1 { color: #64ffda; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.tile {
+  background: rgba(255,255,255,0.08);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 0 8px rgba(0,0,0,0.3);
+
+  display: flex;                /* Flexbox aktivieren */
+  flex-direction: column;       /* vertikale Anordnung (Standard) */
+  align-items: center;          /* horizontal zentrieren */
+  justify-content: center;      /* vertikal zentrieren */
+  gap: 0.5rem;                  /* Abstand zwischen Elementen */
+}
+.tile .controls {
+  display: flex;           
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.value {
+  font-size: 1.4rem;
+  margin-top: 0.5rem;
+  min-width: 80%;
+}
+button {
+  padding: 0.2rem 1.2rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 1.4rem;
+  margin-top: 0.5rem;
+  width: 80%
+}
+button.small-margin {
+  padding: 0.2rem 0.5rem;
+  width: 40%;
+  margin-top: 0rem;
+}
+.btn-off {
+  background: white; //#444;
+  color: black; //#ccc;
+}
+.btn-on {
+  background: #4caf50;
+  color: white;
+}
+input[type=number] {
+  width: 60%;
+  font-size: 1.2rem;
+  text-align: center;
+  border-radius: 6px;
+  border: none;
+  padding: 0.3rem;
+}
+.tile.roomtemp input[type=number] {
+  width: 50%;   /* oder z.B. 60px */
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+input:disabled {
+  opacity: 0.4;
+}
+
+
