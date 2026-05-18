@@ -54,11 +54,25 @@ button.small-margin {
   margin-top: 0rem;
 }
 .btn-off {
-  background: white; //#444;
-  color: black; //#ccc;
+  background: white;
+  color: black;
 }
 .btn-on {
   background: #4caf50;
+  color: white;
+}
+.mode-off {
+  background: #555;
+  color: white;
+}
+
+.mode-summer {
+  background: #f39c12;
+  color: white;
+}
+
+.mode-winter {
+  background: #2980b9;
   color: white;
 }
 input[type=number] {

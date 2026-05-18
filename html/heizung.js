@@ -12,6 +12,7 @@ const points = {
   controlId:   { addr: "00f9", len: 1, conv: "noconv", type: "uint8" },
   heatPump:    { addr: "3906", len: 1, conv: "noconv", type: "bool" },
   wwPump:      { addr: "0845", len: 1, conv: "noconv", type: "bool" },
+  mode:        { addr: "2323", len: 1, conv: "noconv", type: "uint8" },
   errorStatus: { addr: "7579", len: 1, conv: "noconv", type: "bool" },
   boilerTemp:  { addr: "0802", len: 2, conv: "div10",  type: "uint16" },
   flowTemp:    { addr: "080c", len: 2, conv: "div10",  type: "uint16" },
@@ -101,6 +102,34 @@ async function setElement(id, value){
       updatePumpStatus();
       break;
     }
+    case "mode": {
+      const btn = document.getElementById("modeBtn");
+      if (btn) {
+        const mode = parseInt(value);
+    
+        btn.classList.remove("mode-off","mode-summer","mode-winter");
+    
+        if (mode === 0) {
+          btn.textContent = "Aus";
+          btn.classList.add("mode-off");
+        } else if (mode === 1) {
+          btn.textContent = "Sommer";
+          btn.classList.add("mode-summer");
+        } else if (mode === 2) {
+          btn.textContent = "Winter (2)";
+          btn.classList.add("mode-winter");
+        } else if (mode === 3) {
+          btn.textContent = "Winter (3)";
+          btn.classList.add("mode-winter");
+        } else {
+          btn.textContent = "Winter";
+          btn.classList.add("mode-winter");
+        }
+    
+        btn.disabled = false;
+      }
+      break;
+    }
     default: {
       const el = document.getElementById(id);
       if (el) el.textContent = value;
@@ -162,6 +191,24 @@ document.addEventListener("DOMContentLoaded", () => {
     setElement("party", value);
   });
 
+  document.getElementById("modeBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("modeBtn");
+    btn.disabled = true;
+  
+    const current = await readPoint(points["mode"]);
+    let newMode;
+  
+    switch (parseInt(current)) {
+      case 0: newMode = 1; break;  // Aus → Sommer
+      case 1: newMode = 2; break;  // Sommer → Winter
+      default: newMode = 0; break; // Winter → Aus
+    }
+  
+    await writePoint(points["mode"], newMode);
+    const value = await readPoint(points["mode"]);
+    setElement("mode", value);
+  });
+
   roomTbtn.addEventListener("click", async () => {
     const temp = parseInt(document.getElementById("roomTempInput").value);
     if (isNaN(temp)) return alert("Bitte gültige Temperatur eingeben.");
@@ -179,6 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("partyBtn").disabled = true;
+  document.getElementById("modeBtn").disabled = true;
   roomTinp.disabled = true;
   roomTbtn.disabled = true;
 

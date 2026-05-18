@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include <WiFi.h>
+#include <WiFiUdp.h>
 #include <WebServer.h>
 #include <VitoWiFi.h>
 #include <WiFiaccess.h>
@@ -29,8 +30,11 @@ volatile bool responseError = false;
 volatile int  responseLen   = 0;
 String responseValue = "";
 String responseRaw   = "";
-String respDataType      = "";
+String respDataType  = "";
 String httpHeader    = "Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nAccess-Control-Allow-Headers: Content-Type\r\nConnection: close\r\n";
+
+WiFiUDP ntpUDP;
+NTPClient timeClient(ntpUDP, "192.168.178.1", 3600, 60000); // FritzBox als NTP, +3600 für MEZ, Update jede Minute
 
 void onResponse(const uint8_t* data, uint8_t length, const VitoWiFi::Datapoint& request) {
   // raw data can be accessed through the 'responseValue' argument
@@ -386,8 +390,13 @@ void setup() {
   SERIAL2.println(WiFi.localIP());
 
   server.begin(); // Server starten
+  timeClient.begin();
+
+  pinMode(18, OUTPUT); // grüne LED
+  pinMode(19, OUTPUT); // rote LED
 
   SERIAL2.print("Setup finished\n");
+
 }
 
 void loop() {
