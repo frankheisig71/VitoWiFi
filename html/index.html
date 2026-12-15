@@ -26,18 +26,7 @@
       <button id="partyBtn" class="btn-off">Aus</button>
     </div>
     <div class="tile">
-      <div>Raumtemperatur</div>
-      <div class="controls">
-        <input type="number" id="roomTempInput" step="1" min="15" max="35">
-        <button id="setRoomTemp" class="small-margin">OK</button>
-      </div>
-    </div>
-    <div class="tile clickable" onclick="location.href='schaltzeit.html'">
-      <div class="label">Schaltzeiten</div>
-      <button id="partyBtn" class="btn-off">🕒</button>
-    </div>
-    <div class="tile">
-      <div>Vorlauftemperatur</div>
+      <div>Vorlauf Ist</div>
       <div id="flowTemp" class="value">–</div>
     </div>
     <div class="tile">
@@ -51,6 +40,14 @@
     <div class="tile">
       <div>Brennerstatus</div>
       <div id="burner" class="value">–</div>
+    </div>
+    <div class="tile clickable" onclick="location.href='schaltzeit.html'">
+      <div class="label">Schaltzeiten</div>
+      <button class="btn-off">🕒</button>
+    </div>
+    <div class="tile clickable" onclick="location.href='erweitert.html'">
+      <div class="label">Erweitert</div>
+      <button class="btn-off">⚙️</button>
     </div>
   </div> 
   <script type="module" src="heizung.js"></script>

@@ -3,7 +3,8 @@
 #include <WiFiUdp.h>
 #include <WebServer.h>
 #include <VitoWiFi.h>
-#include <WiFiaccess.h>
+#include <WiFiaccess.h> // include your own WiFi credentials const char* ssid = "your_SSID"; const char* password = "your_PASSWORD";
+#include <NTPClient.h>
 
 #if defined(ARDUINO_ARCH_ESP8266)
 // optolink on full UART, logging output on secondary
@@ -266,6 +267,9 @@ String handleWrite(String address, String length, String converter, String value
 
   if (dataType == "uint8"){
     uint8_t data = value.toInt();
+    vitoWiFi.write(getDataPoint(address, length, converter), data);
+  } else if (dataType == "int8"){
+    uint8_t data = static_cast<uint8_t>(value.toInt());
     vitoWiFi.write(getDataPoint(address, length, converter), data);
   } else if (dataType == "uint16"){
     uint16_t data = value.toInt();

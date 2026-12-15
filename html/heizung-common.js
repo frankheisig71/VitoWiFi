@@ -1,5 +1,24 @@
 const vitoHost = "/vito"; // http://192.168.178.29:8080/
 
+function rawToInteger(raw, byteLength) {
+  if (typeof raw !== "string") return null;
+
+  const bytes = raw.trim().split(/\s+/)
+    .filter(Boolean)
+    .map(part => parseInt(part, 16));
+
+  if (bytes.length !== byteLength || bytes.some(byte => !Number.isInteger(byte))) {
+    return null;
+  }
+
+  // Vitotronic/VS2-Datenpunkte werden in der Regel Little-Endian übertragen.
+  let value = 0;
+  for (let i = bytes.length - 1; i >= 0; i--) {
+    value = value * 256 + bytes[i];
+  }
+  return value;
+}
+
 async function bulkRead(ids, points) {
   if (typeof points !== "object" || points === null)  throw new Error("bulkRead expects array of points");
   // aus den Namen die Read-Parameter zusammenstellen
@@ -40,13 +59,21 @@ async function bulkRead(ids, points) {
     return js.results.map((r, i) => {
       const id = ids[i];
       const p = points[id];
-      const value =
-        r.ok && p.type === "array"
-          ? r.raw
-          : r.ok
-          ? r.data
-          : null;
-      return { id, value };
+      let value = null;
+      if (r.ok) {
+        if (p.conv && p.conv !== "noconv") {
+          value = r.data;
+        } else if (p.type === "array") {
+          value = r.raw;
+        } else if (p.type === "uint16") {
+          value = rawToInteger(r.raw, 2);
+        } else if (p.type === "uint32") {
+          value = rawToInteger(r.raw, 4);
+        } else {
+          value = r.data;
+        }
+      }
+      return { id, value, raw: r.raw, bytes: r.bytes };
     });
   } catch (err) {
     console.error("Bulk-Read-Fehler:", err);
@@ -73,6 +100,9 @@ async function readPoint(p, retry = 1) {
     // *****************************************************
     // const js = await res.json();
     if (!js.ok) throw new Error(js.error || "Fehler");
+    if (p.conv && p.conv !== "noconv") return js.data;
+    if (p.type === "uint16") return rawToInteger(js.raw, 2);
+    if (p.type === "uint32") return rawToInteger(js.raw, 4);
     return js.data;
   } catch (e) {
     if (retry > 0) {

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erweiterte Heizungswerte</title>
+  <link rel="stylesheet" href="heizung.css">
+</head>
+<body>
+  <h1>Erweiterte Heizungswerte</h1>
+  <button class="mode-off" onclick="location.href='index.html'">Zurück</button>
+
+  <div class="grid">
+    <div class="tile"><div>Brennerstarts</div><div id="burnerStarts" class="value">–</div></div>
+    <div class="tile"><div>Brennerlaufzeit</div><div id="burnerTimeSec" class="value">–</div></div>
+
+    <div class="tile">
+      <div>Raumtemperatur</div>
+      <div class="controls">
+        <input type="number" id="roomTempInput" step="1" min="15" max="35">
+        <button id="setRoomTemp" class="small-margin">OK</button>
+      </div>
+    </div>
+
+
+    <div class="tile">
+      <div>Frostgrenze (°C)</div>
+      <div class="controls">
+        <input type="number" id="frostLineInput" step="1" min="-9" max="15">
+        <button id="setFrostLine" class="small-margin">OK</button>
+      </div>
+    </div>
+
+    <div class="tile">
+      <div>Max. Vorlauf Soll (°C)</div>
+      <div class="controls">
+        <input type="number" id="maxFlowTempInput" step="1" min="20" max="85">
+        <button id="setMaxFlowTemp" class="small-margin">OK</button>
+      </div>
+    </div>
+
+    <div class="tile">
+      <div>Min. Vorlauf Soll (°C)</div>
+      <div class="controls">
+        <input type="number" id="minFlowTempInput" step="1" min="20" max="85">
+        <button id="setMinFlowTemp" class="small-margin">OK</button>
+      </div>
+    </div>
+
+    <div class="tile">
+      <div>Heizkurve Niveau</div>
+      <div class="controls">
+        <input type="number" id="niveauInput" step="1" min="0" max="20">
+        <button id="setNiveau" class="small-margin">OK</button>
+      </div>
+    </div>
+
+    <div class="tile">
+      <div>Heizkurve Steigung</div>
+      <div class="controls">
+        <input type="number" id="slopeInput" step="1" min="0" max="20">
+        <button id="setSlope" class="small-margin">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="erweitert.js"></script>
+</body>
+</html>

@@ -7,3 +7,9 @@ docs/
 examples/
 *.bak
 WiFiaccess.h
+*.kate*
+*M2.txt
+*.log
+*.sh
+*.tar
+.continue/

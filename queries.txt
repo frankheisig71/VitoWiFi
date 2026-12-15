@@ -14,3 +14,7 @@ curl "http://192.168.178.52:8080/write?address=3001&length=1&converter=noconv&va
 curl "http://192.168.178.52:8080/write?address=3002&length=1&converter=noconv&value=80&datatype=uint8"
 curl "http://192.168.178.52:8080/write?address=3003&length=1&converter=noconv&value=152&datatype=uint8"
 
+curl "http://192.168.178.52:8080/vito/write?address=3544&length=2&converter=div10&value=550&datatype=uint16"
+
+
+curl "http://192.168.178.29:8080/write?address=080c&length=2&converter=div10&value=550&datatype=uint16"
