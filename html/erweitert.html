@@ -15,6 +15,11 @@
     <div class="tile"><div>Brennerlaufzeit</div><div id="burnerTimeSec" class="value">–</div></div>
 
     <div class="tile">
+      <div>Vorlauf Soll (berechnet)</div>
+      <div id="calculatedFlowTemp" class="value">–</div>
+    </div>
+
+    <div class="tile">
       <div>Raumtemperatur</div>
       <div class="controls">
         <input type="number" id="roomTempInput" step="1" min="15" max="35">
@@ -58,7 +63,7 @@
     <div class="tile">
       <div>Heizkurve Steigung</div>
       <div class="controls">
-        <input type="number" id="slopeInput" step="1" min="0" max="20">
+        <input type="number" id="slopeInput" step="0.1" min="0" max="20">
         <button id="setSlope" class="small-margin">OK</button>
       </div>
     </div>
